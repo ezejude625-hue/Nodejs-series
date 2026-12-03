@@ -1,7 +1,7 @@
 {
-  "name": "tut06_express",
+  "name": "tut08_routes",
   "version": "1.0.0",
-  "description": "Node.js express tutorial",
+  "description": "Node.js routes tutorial",
   "main": "server.js",
   "scripts": {
     "start": "node server",

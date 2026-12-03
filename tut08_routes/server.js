@@ -49,19 +49,14 @@ app.use(express.json());
   This middleware is used to render static files like 'css'
 */
 
-app.use(express.static(path.join(__dirname, "/public")));
+app.use("/", express.static(path.join(__dirname, "/public")));
+app.use("/subdir", express.static(path.join(__dirname, "/public")));
 
-app.get(["/", "/index", "/index.html"], (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "index.html"));
-});
-
-app.get(["/new-page", "/new-page.html"], (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "new-page.html"));
-});
-
-app.get(["/old-page", "/old-page.html"], (req, res) => {
-  res.redirect(301, "new-page.html"); //* 302 by default
-});
+//* Route Handlers
+// A new route handler for the subdir routes
+app.use("/", require("./routes/root"));
+app.use("/subdir", require("./routes/subdir"));
+app.use("/employees", require("./routes/api/employees"));
 
 // app.all("*", (req, res) => res.status(404).sendFile(path.join(__dirname, "views", "404.html")));
 
@@ -70,36 +65,5 @@ app.use((req, res) => {
 });
 
 app.use(errorHandler);
-
-//? ROUTE CHAINING
-
-//! Part One
-
-app.get(
-  ["/hello", "/hello.html"],
-  (req, res, next) => {
-    console.log("Attempting to call the next function");
-    next();
-  },
-  (req, res) => {
-    res.send("Hello World!");
-  }
-);
-
-//! Part Two
-
-const one = (req, res, next) => {
-  console.log("one");
-  next();
-};
-const two = (req, res, next) => {
-  console.log("two");
-  next();
-};
-const three = (req, res) => {
-  console.log("three");
-};
-
-app.get(["/hello", "/hello.html"], [one, two, three]);
 
 app.listen(PORT, () => console.log(`Server Running on port ${PORT}`));
