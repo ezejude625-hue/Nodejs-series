@@ -1,0 +1,12 @@
+f4f786c7-9a77-489f-b621-d4be450e6721	Error: Not allowed by CORS
+a4ef40aa-256a-498f-8fe0-8018339526b1	Error: Not allowed by CORS
+b6231bd1-c727-4d04-a120-cf47b8b12bb0	Error: Not allowed by CORS
+14869d7d-02d3-4f36-b68a-e441b5041d94	Error: Not allowed by CORS
+0d5ba285-9179-47bc-9647-f9d4262a86ee	Error: Not allowed by CORS
+c20eb617-95f7-44f1-899b-df422a4de608	Error: Not allowed by CORS
+f9529998-7b5e-4355-a6cb-f9f519cc8b76	Error: Not allowed by CORS
+9ae8edd0-e697-4e69-8e4a-3a4606dc030f	Error: Not allowed by CORS
+f5de5a36-0546-4267-82b1-d15ed5bfe12b	Error: Not allowed by CORS
+f8588ee8-7f61-42d5-a60a-7ccb62e32ce8	Error: Not allowed by CORS
+ff474053-1e25-481b-a477-a244566357e7	Error: Not allowed by CORS
+6c38d05a-6c76-4e30-ad74-b5958c1a957f	Error: Not allowed by CORS

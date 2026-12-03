@@ -20,7 +20,7 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, "views", "404.html"));
 });
 
-//? ROUTE CHAINING
+//? ROUTE CHAINING ANOTHER EXAMPLE OF A MIDDLEWARE
 
 //! Part One
 

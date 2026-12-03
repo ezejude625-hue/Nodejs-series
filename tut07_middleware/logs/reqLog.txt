@@ -1,9 +1,23 @@
-157029da-0d29-43c3-b573-4ffe10ec392c	/	GET
-76b475b5-39d3-415b-ad35-e9225baf3dfa	/css/style.css	GET
-97429543-f391-42c4-a46b-e1b50c3b1fa8	/favicon.ico	GET
-b51ed161-22b9-4f54-a55e-766f4d9623da	/	GET
-a7f7af70-1c4c-4b33-b73f-5471cc6d00e6	/	GET
-f2b348e3-521a-4fc8-8d32-0b8040527e90	/css/style.css	GET
-3e9f4850-a7e1-4bd0-a49f-5189fdca8b72	/	GET
-e846e03f-4997-457a-a9b3-9c8b3fc99293	/css/style.css	GET
-d0fce6d3-ec4f-4453-b479-9aa97e34cfdd	/favicon.ico	GET
+5e9305ae-f03c-4f25-a6f2-bab676dd4ab4	GET	undefined	/
+27d997f0-e9a9-4d01-b8b8-ef4f1f84c19f	GET	undefined	/css/style.css
+1df9dc9a-57e8-4595-8f37-703b5411e4a7	GET	undefined	/css/style.css
+dea74a80-a721-40e2-96f3-41946f963694	GET	undefined	/.well-known/appspecific/com.chrome.devtools.json
+0ccb4c7c-9427-4e05-8b0b-02cd7ba30638	GET	undefined	/
+b58e1c2a-a2f0-4ad9-8c60-f52df87c714f	GET	undefined	/css/style.css
+3703223e-0c0a-4ecc-9d7d-1bfcbfbec09d	GET	undefined	/.well-known/appspecific/com.chrome.devtools.json
+d029d079-7e1e-4ccf-839b-779f0e12a72a	GET	undefined	/
+65f4e842-b9d0-40e7-abb8-193d4c5a2a90	GET	undefined	/css/style.css
+f89093b9-c488-46f6-b461-031a2a858932	GET	undefined	/
+f0deb652-249c-4681-a54f-d7ce01281ece	GET	undefined	/
+fb1a6884-1ac2-4708-a712-248eb164f855	GET	undefined	/
+a92e811b-4b52-4584-aabb-92843ec4b6b3	GET	undefined	/
+13b8b38d-7865-4124-a4bc-85f6890f2bfe	GET	undefined	/
+3dd22779-27cf-4fe9-ae7f-8b25cf0d8a89	GET	undefined	/css/style.css
+5b153307-f7fd-4a52-bcab-b72c44206fbe	GET	undefined	/
+90f72805-b5ed-4805-b47a-ca4ad53fbdd6	GET	undefined	/public/css/style.css
+a9adbbd5-57bf-48e1-972a-efbff7d41a87	GET	undefined	/
+53cc4d64-de66-4cbc-9ec1-0a4d335182d2	GET	undefined	/public/css/style.css
+6dff2d8b-947c-402b-9eba-6bb5c483c3e1	GET	undefined	/
+a2a210bc-6fa0-4a29-9174-cbfbab9b8cce	GET	undefined	/
+651dd2e2-e88c-4463-adc1-b15db6072df6	GET	undefined	/
+32fdba66-8fda-465b-9e25-a3503f11d359	GET	undefined	/css/style.css
