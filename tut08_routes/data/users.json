@@ -4,25 +4,25 @@
       "id": 1,
       "name": "John Doe",
       "email": "john@email.com",
-      "password": ""
+      "password": "QWERTY1234a#"
     },
     {
       "id": 2,
       "name": "Mary Doe",
       "email": "mary@email.com",
-      "password": ""
+      "password": "QWERTY1234a#"
     },
     {
       "id": 3,
       "name": "James Doe",
       "email": "james@email.com",
-      "password": ""
+      "password": "QWERTY1234a#"
     },
     {
       "id": 4,
       "name": "Roland Doe",
       "email": "roland@email.com",
-      "password": ""
+      "password": "QWERTY1234a#"
     }
   ]
 }
