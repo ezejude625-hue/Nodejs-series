@@ -3,6 +3,38 @@ const userDB = {
   setUsers: (data) => (this.users = data)
 };
 
+const fsPromises = require("fs").promises;
+const path = require("path");
+const bcrypt = require("bcrypt");
+
+const handleNewUser = async (req, res) => {
+  const { name, email, password } = req.body;
+  if (!name || !email || !password) {
+    return res.status(400).json({ message: "All fields are required." });
+  }
+  // check for duplicate email
+  const duplicate = userDB.users.find((user) => user.email === email);
+  if (duplicate) {
+    return res.status(409).json({ message: "Email already exists." }); //Conflict
+  }
+
+  try {
+    // encrypt the password
+    const hashedPassword = await bcrypt.hash(password, 10);
+    // create and store the new user
+    const newUser = {
+      id: userDB.users[userDB.users.length - 1].id + 1 || 1,
+      name: name,
+      email: email,
+      password: hashedPassword
+    };
+    userDB.setUsers([...userDB.users, newUser]);
+    res.status(201).json(userDB.users);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 // * @desc Get all users
 // * @route GET /users
 // * @access Public
