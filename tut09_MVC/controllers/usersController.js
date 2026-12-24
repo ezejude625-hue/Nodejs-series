@@ -1,4 +1,4 @@
-const data = {
+const userDB = {
   users: require("../model/users.json"),
   setUsers: (data) => (this.users = data)
 };
@@ -7,14 +7,14 @@ const data = {
 // * @route GET /users
 // * @access Public
 const getAllUsers = (req, res) => {
-  res.json(data.users);
+  res.json(userDB.users);
 };
 
 // * @desc Get a user
 // * @route GET /users/:id
 // * @access Public
 const getUser = (req, res) => {
-  const user = data.users.find((emp) => emp.id === parseInt(req.params.id));
+  const user = userDB.users.find((emp) => emp.id === parseInt(req.params.id));
   if (!user) {
     return res.status(404).json({ message: "User not found." });
   }
@@ -26,7 +26,7 @@ const getUser = (req, res) => {
 // * @access Public
 const createNewUser = (req, res) => {
   const newUser = {
-    id: data.users[data.users.length - 1].id + 1 || 1,
+    id: userDB.users[userDB.users.length - 1].id + 1 || 1,
     name: req.body.name,
     email: req.body.email,
     password: req.body.password
@@ -36,15 +36,15 @@ const createNewUser = (req, res) => {
     return res.status(400).json({ message: "All fields are required." });
   }
 
-  data.setUsers([...data.users, newUser]);
-  res.status(201).json(data.users);
+  userDB.setUsers([...userDB.users, newUser]);
+  res.status(201).json(userDB.users);
 };
 
 // * @desc Update a user
 // * @route PUT /users
 // * @access Public
 const updateUser = (req, res) => {
-  const user = data.users.find((emp) => emp.id === parseInt(req.body.id));
+  const user = userDB.users.find((emp) => emp.id === parseInt(req.body.id));
 
   if (!user) {
     return res.status(404).json({ message: "User not found." });
@@ -54,29 +54,29 @@ const updateUser = (req, res) => {
   if (req.body.email) user.email = req.body.email;
   if (req.body.password) user.password = req.body.password;
 
-  const filteredArray = data.users.filter(
+  const filteredArray = userDB.users.filter(
     (emp) => emp.id !== parseInt(req.body.id)
   );
   const unsortedArray = [...filteredArray, user];
-  data.setUsers(
+  userDB.setUsers(
     unsortedArray.sort((a, b) => (a.id > b.id ? 1 : a.id < b.id ? -1 : 0))
   );
-  res.json(data.users);
+  res.json(userDB.users);
 };
 
 // * @desc Delete a user
 // * @route DELETE /users
 // * @access Public
 const deleteUser = (req, res) => {
-  const user = data.users.find((emp) => emp.id === parseInt(req.body.id));
+  const user = userDB.users.find((emp) => emp.id === parseInt(req.body.id));
   if (!user) {
     return res.status(404).json({ message: "User not found." });
   }
-  const filteredArray = data.users.filter(
+  const filteredArray = userDB.users.filter(
     (emp) => emp.id !== parseInt(req.body.id)
   );
-  data.setUsers(filteredArray);
-  res.json(data.users);
+  userDB.setUsers(filteredArray);
+  res.json(userDB.users);
 };
 
 // exports all the controller functions for use in routes

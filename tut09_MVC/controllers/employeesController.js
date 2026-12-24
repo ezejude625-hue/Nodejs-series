@@ -1,4 +1,4 @@
-const data = {
+const employeeDB = {
   employees: require("../model/employees.json"),
   setEmployees: (data) => (this.employees = data)
 };
@@ -7,14 +7,14 @@ const data = {
 // * @route GET /employees
 // * @access Public
 const getAllEmployees = (req, res) => {
-  res.json(data.employees);
+  res.json(employeeDB.employees);
 };
 
 // * @desc Get an employee
 // * @route GET /employees/:id
 // * @access Public
 const getEmployee = (req, res) => {
-  const employee = data.employees.find(
+  const employee = employeeDB.employees.find(
     (emp) => emp.id === parseInt(req.params.id)
   );
   if (!employee) {
@@ -28,7 +28,7 @@ const getEmployee = (req, res) => {
 // * @access Public
 const createNewEmployee = (req, res) => {
   const newEmployee = {
-    id: data.employees[data.employees.length - 1].id + 1 || 1,
+    id: employeeDB.employees[employeeDB.employees.length - 1].id + 1 || 1,
     firstname: req.body.firstName,
     lastname: req.body.lastName
   };
@@ -39,15 +39,15 @@ const createNewEmployee = (req, res) => {
       .json({ message: "First and last names are required." });
   }
 
-  data.setEmployees([...data.employees, newEmployee]);
-  res.status(201).json(data.employees);
+  employeeDB.setEmployees([...employeeDB.employees, newEmployee]);
+  res.status(201).json(employeeDB.employees);
 };
 
 // * @desc Update an employee
 // * @route PUT /employees
 // * @access Public
 const updateEmployee = (req, res) => {
-  const employee = data.employees.find(
+  const employee = employeeDB.employees.find(
     (emp) => emp.id === parseInt(req.body.id)
   );
 
@@ -58,31 +58,31 @@ const updateEmployee = (req, res) => {
   if (req.body.firstName) employee.firstname = req.body.firstName;
   if (req.body.lastName) employee.lastname = req.body.lastName;
 
-  const filteredArray = data.employees.filter(
+  const filteredArray = employeeDB.employees.filter(
     (emp) => emp.id !== parseInt(req.body.id)
   );
   const unsortedArray = [...filteredArray, employee];
-  data.setEmployees(
+  employeeDB.setEmployees(
     unsortedArray.sort((a, b) => (a.id > b.id ? 1 : a.id < b.id ? -1 : 0))
   );
-  res.json(data.employees);
+  res.json(employeeDB.employees);
 };
 
 // * @desc Delete an employee
 // * @route DELETE /employees
 // * @access Public
 const deleteEmployee = (req, res) => {
-  const employee = data.employees.find(
+  const employee = employeeDB.employees.find(
     (emp) => emp.id === parseInt(req.body.id)
   );
   if (!employee) {
     return res.status(404).json({ message: "Employee not found." });
   }
-  const filteredArray = data.employees.filter(
+  const filteredArray = employeeDB.employees.filter(
     (emp) => emp.id !== parseInt(req.body.id)
   );
-  data.setEmployees(filteredArray);
-  res.json(data.employees);
+  employeeDB.setEmployees(filteredArray);
+  res.json(employeeDB.employees);
 };
 
 // exports all the controller functions for use in routes
